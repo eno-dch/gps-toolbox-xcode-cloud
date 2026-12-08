@@ -6,6 +6,7 @@ struct DashboardView: View {
     @AppStorage("useMagneticNorth") private var useMagneticNorth = false
     @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var appearance
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { clock in
@@ -67,15 +68,16 @@ struct DashboardView: View {
             }
             VStack(spacing: 0) {
                 Text(speed)
-                    .font(.system(size: large ? 142 : 94, weight: .semibold, design: .rounded))
+                    .font(.system(size: large ? 154 : 100, weight: .semibold, design: .rounded))
                     .monospacedDigit()
-                    .foregroundStyle(hasSpeed ? Color.accentColor : .secondary)
+                    .tracking(large ? -7 : -4)
+                    .foregroundStyle(hasSpeed ? Color.primary : .secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.34)
                     .contentTransition(.numericText())
                 Text("km/h")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
             }
             .frame(maxWidth: .infinity, minHeight: large ? 250 : 0)
             .accessibilityElement(children: .ignore)
@@ -83,17 +85,38 @@ struct DashboardView: View {
             .accessibilityValue(hasSpeed ? "\(speed) 公里每小时" : "暂无车速")
             .accessibilityIdentifier("dashboard-live-speed")
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 15)
         .padding(.vertical, 12)
-        .background {
-            RoundedRectangle(cornerRadius: 24)
-                .fill(InstrumentStyle.panel)
-                .overlay(alignment: .top) {
-                    RoundedRectangle(cornerRadius: 24)
-                        .fill(.linearGradient(colors: [Color.accentColor.opacity(0.075), .clear],
-                                              startPoint: .topLeading, endPoint: .bottomTrailing))
+        .background { speedSurface }
+    }
+
+    private var speedSurface: some View {
+        let shape = RoundedRectangle(cornerRadius: 26)
+        return shape
+            .fill(InstrumentStyle.panel)
+            .overlay {
+                shape.fill(.linearGradient(
+                    colors: [Color.accentColor.opacity(appearance == .dark ? 0.22 : 0.11), .clear],
+                    startPoint: .topTrailing,
+                    endPoint: .bottomLeading
+                ))
+            }
+            .overlay {
+                GeometryReader { geometry in
+                    let diameter = geometry.size.width * 0.52
+                    ZStack {
+                        Circle().strokeBorder(Color.accentColor.opacity(0.13))
+                        Circle().strokeBorder(Color.accentColor.opacity(0.09)).padding(22)
+                        Circle().strokeBorder(Color.accentColor.opacity(0.06)).padding(44)
+                    }
+                    .frame(width: diameter, height: diameter)
+                    .position(x: geometry.size.width * 0.94, y: geometry.size.height * 0.35)
                 }
-        }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+            .clipShape(shape)
+            .overlay { shape.strokeBorder(Color.primary.opacity(0.06)) }
     }
 
     private func locationStatus(fix: Fix?, at date: Date) -> some View {
@@ -130,18 +153,18 @@ struct DashboardView: View {
     private func quickReadings(fix: Fix?) -> some View {
         let stats = model.stats
         return LazyVGrid(columns: gridColumns(normal: 4), spacing: 7) {
-            featuredReading("最高", speedReading(stats.topSpeed), "km/h")
-            featuredReading("平均", speedReading(stats.averageSpeed), "km/h")
-            featuredReading("海拔 MSL", reading(fix?.altitude), "m")
-            featuredReading("定位精度", reading(fix?.horizontalAccuracy), "m")
+            featuredReading("最高", speedReading(stats.topSpeed), "km/h", separated: true)
+            featuredReading("平均", speedReading(stats.averageSpeed), "km/h", separated: true)
+            featuredReading("海拔 MSL", reading(fix?.altitude), "m", separated: true)
+            featuredReading("定位精度", reading(fix?.horizontalAccuracy), "m", separated: false)
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 8)
         .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 18))
     }
 
-    private func featuredReading(_ title: String, _ value: String, _ unit: String) -> some View {
-        VStack(spacing: 1) {
+    private func featuredReading(_ title: String, _ value: String, _ unit: String, separated: Bool) -> some View {
+        VStack(spacing: 2) {
             Text(title).font(.caption2).foregroundStyle(.secondary)
             Text(value)
                 .font(.system(.callout, design: .rounded, weight: .semibold))
@@ -151,14 +174,26 @@ struct DashboardView: View {
             Text(unit).font(.caption2).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
+        .overlay(alignment: .trailing) {
+            if separated && !typeSize.isAccessibilitySize {
+                Rectangle()
+                    .fill(.quaternary)
+                    .frame(width: 1)
+                    .padding(.vertical, 4)
+                    .offset(x: 4)
+                    .accessibilityHidden(true)
+            }
+        }
         .accessibilityElement(children: .combine)
     }
 
     private func details(fix: Fix?) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             locationDetails(fix: fix)
+            Divider().padding(.horizontal, 14)
             sensorDetails
         }
+        .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 22))
     }
 
     private func locationDetails(fix: Fix?) -> some View {
@@ -224,7 +259,7 @@ struct DashboardView: View {
 
     private func group<Content: View>(_ title: String, icon: String, identifier: String,
                                       @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 7) {
             Label {
                 Text(title)
             } icon: {
@@ -236,8 +271,7 @@ struct DashboardView: View {
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
-        .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 18))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 11)
     }
 }
