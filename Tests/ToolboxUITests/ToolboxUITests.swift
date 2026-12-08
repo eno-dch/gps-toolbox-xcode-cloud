@@ -1,15 +1,33 @@
 import XCTest
+import UIKit
 
 final class ToolboxUITests: XCTestCase {
     @MainActor
-    func testDashboardShowsUnavailableSatelliteDataBeforePermission() {
+    func testDashboardPutsSpeedFirstAndKeepsDetailsInTheSameTab() {
         let app = XCUIApplication()
         app.launch()
 
         XCTAssertTrue(app.navigationBars["GPS Toolbox"].waitForExistence(timeout: 6))
-        let notice = app.staticTexts["卫星分布、频段和信号强度不可用。"]
-        if !notice.isHittable { app.swipeUp() }
+        let speed = app.descendants(matching: .any)["dashboard-live-speed"].firstMatch
+        XCTAssertTrue(speed.waitForExistence(timeout: 6))
+        XCTAssertTrue(speed.isHittable)
+        let notice = app.staticTexts["dashboard-satellite-note"]
         XCTAssertTrue(notice.waitForExistence(timeout: 6))
+        if app.windows.firstMatch.frame.height >= 800 {
+            XCTAssertTrue(notice.isHittable, "A standard-height dashboard should show sensor details without scrolling.")
+        }
+
+        let trips = app.buttons["行程"].firstMatch
+        XCTAssertTrue(trips.waitForExistence(timeout: 6))
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertLessThan(trips.frame.midY, speed.frame.midY)
+        } else {
+            XCTAssertGreaterThan(trips.frame.midY, speed.frame.midY)
+        }
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "Dashboard"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     @MainActor

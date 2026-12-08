@@ -1,14 +1,15 @@
 import Foundation
 import SwiftUI
 import ToolboxCore
+import UIKit
 
 enum InstrumentStyle {
     static let gold = Color(red: 0.92, green: 0.74, blue: 0.38)
-    static let mutedGold = Color(red: 0.77, green: 0.64, blue: 0.39)
-    static let panel = Color(white: 0.065)
-    static let indigo = Color(red: 0.67, green: 0.66, blue: 1)
-    static let red = Color(red: 1, green: 0.32, blue: 0.32)
-    static let blue = Color(red: 0.28, green: 0.65, blue: 1)
+    static let mutedGold = Color.secondary
+    static let panel = Color(uiColor: .secondarySystemGroupedBackground)
+    static let red = Color(uiColor: .systemRed)
+    static let blue = Color(uiColor: .systemBlue)
+    static let page = Color(uiColor: .systemGroupedBackground)
 }
 
 func reading(_ value: Double?, decimals: Int = 0, suffix: String = "") -> String {
@@ -54,7 +55,7 @@ struct InstrumentReadout: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.37)
-                .foregroundStyle(value == "不可用" || value == "—" ? Color.secondary : .white)
+                .foregroundStyle(value == "不可用" || value == "—" ? Color.secondary : .primary)
         }
         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
         .accessibilityElement(children: .ignore)
@@ -69,7 +70,7 @@ extension View {
             .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 20))
             .overlay {
                 RoundedRectangle(cornerRadius: 20)
-                    .strokeBorder(InstrumentStyle.gold.opacity(0.20), lineWidth: 1)
+                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
                     .allowsHitTesting(false)
             }
     }

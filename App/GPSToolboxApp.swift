@@ -11,7 +11,6 @@ struct GPSToolboxApp: App {
     var body: some Scene {
         WindowGroup {
             ToolboxView(model: model)
-                .preferredColorScheme(.dark)
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     if phase != .inactive { model.setForeground(phase == .active) }
                 }
@@ -24,36 +23,31 @@ struct GPSToolboxApp: App {
 
 struct ToolboxView: View {
     let model: InstrumentModel
+    @Environment(\.horizontalSizeClass) private var width
     @State private var selectedTab: ToolboxTab = .instruments
     @State private var speedometer = false
 
     private enum ToolboxTab: Hashable { case instruments, trips, tools }
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            Tab("仪表", systemImage: "location.north.circle", value: .instruments) {
-                NavigationStack {
-                    DashboardView(model: model)
-                        .navigationTitle("GPS Toolbox")
-                        .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button("全屏测速", systemImage: "gauge.with.dots.needle.50percent") {
-                                    speedometer = true
-                                }
-                                .accessibilityIdentifier("open-speedometer")
-                            }
-                        }
+        Group {
+            if UIDevice.current.userInterfaceIdiom == .pad && width == .compact {
+                compactPadTabs
+            } else {
+                TabView(selection: $selectedTab) {
+                    Tab("仪表", systemImage: "gauge.with.dots.needle.50percent", value: .instruments) {
+                        instruments
+                    }
+                    Tab("行程", systemImage: "point.topleft.down.to.point.bottomright.curvepath", value: .trips) {
+                        TripListView(model: model)
+                    }
+                    Tab("工具", systemImage: "level", value: .tools) {
+                        ToolsView(model: model)
+                    }
                 }
-            }
-            Tab("行程", systemImage: "point.topleft.down.to.point.bottomright.curvepath", value: .trips) {
-                TripListView(model: model)
-            }
-            Tab("工具", systemImage: "level", value: .tools) {
-                ToolsView(model: model)
+                .tabViewStyle(.tabBarOnly)
             }
         }
-        .tint(InstrumentStyle.gold)
         .onOpenURL { url in
             if url.scheme == "gps-toolbox" && url.host == "speedometer" {
                 selectedTab = .instruments
@@ -62,10 +56,47 @@ struct ToolboxView: View {
         }
         .fullScreenCover(isPresented: $speedometer) {
             SpeedometerView(model: model)
-                .tint(InstrumentStyle.gold)
                 .instrumentError(model: model)
         }
         .instrumentError(model: model, enabled: !speedometer)
+    }
+
+    private var instruments: some View {
+        NavigationStack {
+            DashboardView(model: model)
+                .navigationTitle("GPS Toolbox")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("全屏测速", systemImage: "arrow.up.left.and.arrow.down.right") {
+                            speedometer = true
+                        }
+                        .accessibilityIdentifier("open-speedometer")
+                    }
+                }
+        }
+    }
+
+    private var compactPadTabs: some View {
+        Group {
+            switch selectedTab {
+            case .instruments: instruments
+            case .trips: TripListView(model: model)
+            case .tools: ToolsView(model: model)
+            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Picker("页面", selection: $selectedTab) {
+                Text("仪表").tag(ToolboxTab.instruments)
+                Text("行程").tag(ToolboxTab.trips)
+                Text("工具").tag(ToolboxTab.tools)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("ipad-top-tabs")
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(.bar)
+        }
     }
 }
 

@@ -4,147 +4,238 @@ import ToolboxCore
 struct DashboardView: View {
     let model: InstrumentModel
     @AppStorage("useMagneticNorth") private var useMagneticNorth = false
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.horizontalSizeClass) private var width
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { clock in
             let fix = model.currentFix(at: clock.date)
-            ScrollView {
-                VStack(spacing: 20) {
-                    status(at: clock.date)
-                    if sizeClass == .regular && !typeSize.isAccessibilitySize {
-                        HStack(alignment: .top, spacing: 28) {
-                            compass(fix: fix)
-                            VStack(spacing: 20) {
-                                metrics(fix: fix)
-                                satelliteTable
-                            }
-                            .frame(maxWidth: .infinity)
-                        }
-                    } else {
-                        compass(fix: fix)
-                        metrics(fix: fix)
-                        satelliteTable
+            ViewThatFits(in: .vertical) {
+                dashboard(fix: fix, at: clock.date)
+                    .fixedSize(horizontal: false, vertical: true)
+                ScrollView {
+                    dashboard(fix: fix, at: clock.date)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .background(InstrumentStyle.page)
+    }
+
+    private func dashboard(fix: Fix?, at date: Date) -> some View {
+        Group {
+            if width == .regular && !typeSize.isAccessibilitySize {
+                HStack(alignment: .top, spacing: 16) {
+                    VStack(spacing: 10) {
+                        speedCard(fix: fix, at: date, large: true)
+                        quickReadings(fix: fix)
                     }
+                    .frame(maxWidth: .infinity)
+                    details(fix: fix)
+                        .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: 1_140)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity)
-            }
-            .background(.black)
-        }
-    }
-
-    private func status(at date: Date) -> some View {
-        HStack(spacing: 10) {
-            let fixed = model.currentFix(at: date) != nil
-            Circle()
-                .fill(fixed ? Color.green : InstrumentStyle.gold)
-                .frame(width: 7, height: 7)
-                .accessibilityHidden(true)
-            Text(model.locationStatus(at: date))
-            if model.recording != nil {
-                Label("记录中", systemImage: "record.circle")
-                    .foregroundStyle(InstrumentStyle.red)
-            }
-            Spacer(minLength: 4)
-            if !model.canLocate {
-                Button(model.authorization == .notDetermined ? "允许定位" : "系统设置") {
-                    if model.authorization == .notDetermined { model.requestLocation() }
-                    else { model.openSettings() }
+            } else {
+                VStack(spacing: 8) {
+                    speedCard(fix: fix, at: date)
+                    quickReadings(fix: fix)
+                    details(fix: fix)
                 }
-                .buttonStyle(.glass)
             }
         }
-        .font(.caption.weight(.semibold))
-        .padding(.horizontal, 2)
-    }
-
-    private func compass(fix: Fix?) -> some View {
-        let trueNorth = !useMagneticNorth && model.trueHeading != nil
-        let heading = trueNorth ? model.trueHeading : model.magneticHeading
-        let waypoint = trueNorth ? model.lastWaypoint.flatMap { fix?.coordinate.navigation(to: $0).bearing } : nil
-        return VStack(spacing: 0) {
-            HStack(alignment: .top) {
-                InstrumentReadout(title: trueNorth ? "方位角 · 真北" : "方位角 · 磁北",
-                                  value: reading(heading.map { normalizedDegrees($0.rounded()) }, suffix: "°"),
-                                  alignment: .leading)
-                InstrumentReadout(title: "指向", value: directionName(heading), alignment: .trailing)
-            }
-            RadarView(heading: heading, waypointBearing: waypoint)
-                .frame(maxWidth: 440)
-                .padding(.horizontal, 8)
-                .padding(.vertical, -16)
-            HStack(alignment: .bottom) {
-                InstrumentReadout(title: "误差（米）", value: reading(fix?.horizontalAccuracy), alignment: .leading)
-                InstrumentReadout(title: "卫星定位／总数", value: "不可用", alignment: .trailing, size: 19)
-            }
-            Rectangle()
-                .fill(InstrumentStyle.gold.opacity(0.32))
-                .frame(height: 1)
-                .padding(.top, 16)
-        }
+        .frame(maxWidth: 1_080)
+        .padding(.horizontal, width == .regular ? 24 : 14)
+        .padding(.top, 6)
+        .padding(.bottom, 4)
         .frame(maxWidth: .infinity)
     }
 
-    private func metrics(fix: Fix?) -> some View {
+    private func speedCard(fix: Fix?, at date: Date, large: Bool = false) -> some View {
+        let speed = speedReading(fix?.speed, decimals: 0)
+        let hasSpeed = fix?.speed != nil
+        return VStack(spacing: 2) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    locationStatus(fix: fix, at: date)
+                    Spacer(minLength: 4)
+                    locationAction
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    locationStatus(fix: fix, at: date)
+                    locationAction
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            VStack(spacing: 0) {
+                Text(speed)
+                    .font(.system(size: large ? 132 : 88, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(hasSpeed ? Color.accentColor : .secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.34)
+                    .contentTransition(.numericText())
+                Text("km/h")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: large ? 268 : 0)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("实时速度")
+            .accessibilityValue(hasSpeed ? "\(speed) 公里每小时" : "暂无车速")
+            .accessibilityIdentifier("dashboard-live-speed")
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+        .background(.background, in: RoundedRectangle(cornerRadius: 22))
+    }
+
+    private func locationStatus(fix: Fix?, at date: Date) -> some View {
+        Label(model.locationStatus(at: date),
+              systemImage: fix == nil ? "location.circle" : "location.fill")
+            .font(.caption.weight(.medium))
+            .foregroundStyle(fix == nil ? Color.secondary : Color.accentColor)
+    }
+
+    @ViewBuilder
+    private var locationAction: some View {
+        if !model.canLocate {
+            Button(model.authorization == .notDetermined ? "允许定位" : "系统设置") {
+                if model.authorization == .notDetermined { model.requestLocation() }
+                else { model.openSettings() }
+            }
+            .font(.caption.weight(.semibold))
+            .buttonStyle(.glass)
+            .controlSize(.small)
+        } else if model.recording != nil {
+            Label("记录中", systemImage: "record.circle")
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.red)
+        } else {
+            Text("实时速度")
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func quickReadings(fix: Fix?) -> some View {
         let stats = model.stats
-        return VStack(spacing: 15) {
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "俯仰／横滚（°）",
-                                  value: model.pitch.flatMap { pitch in model.roll.map { "\(reading(pitch)) / \(reading($0))" } } ?? "—",
-                                  size: 25)
-                InstrumentReadout(title: "磁场（μT）", value: reading(model.fieldStrength, decimals: 1))
-                InstrumentReadout(title: "加速度（g）", value: reading(model.acceleration, decimals: 2))
-            }
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "速度（km/h）", value: speedReading(fix?.speed))
-                InstrumentReadout(title: "海拔（米 MSL）", value: reading(fix?.altitude))
-                InstrumentReadout(title: "上次定位", value: model.latest?.timestamp.formatted(.dateTime.hour().minute().second()) ?? "—", size: 24)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "纬度", value: coordinateReading(fix?.coordinate.latitude, latitude: true), size: 25)
-                InstrumentReadout(title: "经度", value: coordinateReading(fix?.coordinate.longitude, latitude: false), size: 25)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "电量", value: reading(model.battery, suffix: "%"))
-                InstrumentReadout(title: "电池温度／电压", value: "不可用", size: 19)
-                InstrumentReadout(title: "环境亮度（lux）", value: "不可用", size: 19)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "最高（km/h）", value: speedReading(stats.topSpeed), size: 25)
-                InstrumentReadout(title: "平均（km/h）", value: speedReading(stats.averageSpeed), size: 25)
-                InstrumentReadout(title: "首次定位耗时（秒）", value: reading(model.firstFixSeconds, decimals: 1), size: 25)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                InstrumentReadout(title: "行进方向（°）", value: reading(fix.flatMap(\.course).map { normalizedDegrees($0.rounded()) }), size: 23)
-                InstrumentReadout(title: "速度误差（km/h）", value: speedReading(fix?.speedAccuracy), size: 23)
-                InstrumentReadout(title: "垂直误差（米）", value: reading(fix?.verticalAccuracy), size: 23)
+        return LazyVGrid(columns: gridColumns(normal: 4), spacing: 7) {
+            featuredReading("最高", speedReading(stats.topSpeed), "km/h")
+            featuredReading("平均", speedReading(stats.averageSpeed), "km/h")
+            featuredReading("海拔 MSL", reading(fix?.altitude), "m")
+            featuredReading("定位精度", reading(fix?.horizontalAccuracy), "m")
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 8)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func featuredReading(_ title: String, _ value: String, _ unit: String) -> some View {
+        VStack(spacing: 1) {
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(value)
+                .font(.system(.callout, design: .rounded, weight: .semibold))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(unit).font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func details(fix: Fix?) -> some View {
+        VStack(spacing: 8) {
+            locationDetails(fix: fix)
+            sensorDetails
+            satelliteDetails
+        }
+    }
+
+    private func locationDetails(fix: Fix?) -> some View {
+        let usesTrueNorth = !useMagneticNorth && model.trueHeading != nil
+        let heading = usesTrueNorth ? model.trueHeading : model.magneticHeading
+        let waypoint = usesTrueNorth ? model.lastWaypoint.flatMap { fix?.coordinate.navigation(to: $0).bearing } : nil
+        return group("定位与方向", icon: "location") {
+            VStack(spacing: 6) {
+                LazyVGrid(columns: gridColumns(), alignment: .leading, spacing: 6) {
+                    field("纬度", coordinateReading(fix?.coordinate.latitude, latitude: true))
+                    field("经度", coordinateReading(fix?.coordinate.longitude, latitude: false))
+                }
+                Divider()
+                HStack(alignment: .center, spacing: 8) {
+                    LazyVGrid(columns: gridColumns(), alignment: .leading, spacing: 5) {
+                        field(usesTrueNorth ? "方位 · 真北" : "方位 · 磁北",
+                              reading(heading.map { normalizedDegrees($0.rounded()) }, suffix: "°"))
+                        field("指向", directionName(heading))
+                        field("行进方向", reading(fix.flatMap(\.course).map { normalizedDegrees($0.rounded()) }, suffix: "°"))
+                        field("速度误差", fix?.speedAccuracy.map { "± \(speedReading($0)) km/h" } ?? "—")
+                        field("垂直误差", reading(fix?.verticalAccuracy, suffix: " m"))
+                        field("首次定位", reading(model.firstFixSeconds, decimals: 1, suffix: " 秒"))
+                        field("上次定位", model.latest?.timestamp.formatted(.dateTime.hour().minute().second()) ?? "—")
+                    }
+                    if !typeSize.isAccessibilitySize {
+                        RadarView(heading: heading, waypointBearing: waypoint, compact: true)
+                            .frame(width: 66, height: 66)
+                    }
+                }
             }
         }
     }
 
-    private var satelliteTable: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            let columns = ["卫星", "频段", "仰角", "方位角", "状态", "C/N₀"]
-            HStack(spacing: 3) {
-                ForEach(columns, id: \.self) { column in
-                    Text(column)
-                        .frame(maxWidth: .infinity, alignment: column == columns.first ? .leading : .center)
-                }
+    private var sensorDetails: some View {
+        group("设备传感器", icon: "gyroscope") {
+            LazyVGrid(columns: gridColumns(), alignment: .leading, spacing: 5) {
+                field("俯仰 / 横滚", model.pitch.flatMap { pitch in
+                    model.roll.map { "\(reading(pitch, suffix: "°")) / \(reading($0, suffix: "°"))" }
+                } ?? "—")
+                field("磁场", reading(model.fieldStrength, decimals: 1, suffix: " μT"))
+                field("加速度", reading(model.acceleration, decimals: 2, suffix: " g"))
+                field("电量", reading(model.battery, suffix: "%"))
             }
-            .font(.caption.weight(.medium))
-            .foregroundStyle(InstrumentStyle.mutedGold)
-            Divider()
-            Label("卫星分布、频段和信号强度不可用。", systemImage: "antenna.radiowaves.left.and.right.slash")
-                .font(.subheadline)
-                .foregroundStyle(InstrumentStyle.indigo)
-            Text("iOS 和 iPadOS 的公开定位接口不提供单颗卫星数据。")
-                .font(.caption)
+            Text("电池温度、电压和环境亮度未开放。")
+                .font(.caption2)
                 .foregroundStyle(.secondary)
         }
-        .padding(.vertical, 10)
+    }
+
+    private var satelliteDetails: some View {
+        group("卫星诊断", icon: "antenna.radiowaves.left.and.right") {
+            Text("iOS 未提供实测卫星分布、数量、频段、仰角、方位及信号强度（C/N₀）。")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("dashboard-satellite-note")
+        }
+    }
+
+    private func gridColumns(normal: Int = 2) -> [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 8), count: typeSize.isAccessibilitySize ? 1 : normal)
+    }
+
+    private func field(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(value)
+                .font(.caption.weight(.medium))
+                .monospacedDigit()
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.72)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func group<Content: View>(_ title: String, icon: String,
+                                      @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Label(title, systemImage: icon)
+                .font(.caption.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+            content()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
     }
 }

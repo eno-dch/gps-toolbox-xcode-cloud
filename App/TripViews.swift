@@ -52,7 +52,7 @@ struct TripListView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(.black)
+            .background(InstrumentStyle.page)
             .navigationTitle("行程")
             .confirmationDialog("删除这段行程？", isPresented: Binding(
                 get: { pendingRemoval != nil },
@@ -149,7 +149,7 @@ private struct TripDetailView: View {
             .padding(20)
             .frame(maxWidth: .infinity)
         }
-        .background(.black)
+        .background(InstrumentStyle.page)
         .navigationTitle(trip.mode.title)
         .navigationBarTitleDisplayMode(.inline)
         .task {

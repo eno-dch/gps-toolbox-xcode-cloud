@@ -57,7 +57,7 @@ struct SpeedometerView: View {
                 }
             }
         }
-        .background(.black)
+        .background(InstrumentStyle.page)
         .onChange(of: keepAwake, initial: true) { _, _ in updateIdleTimer() }
         .onChange(of: scenePhase) { _, _ in updateIdleTimer() }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -78,7 +78,7 @@ struct SpeedometerView: View {
             VStack(spacing: 1) {
                 Label(mode.title, systemImage: mode.icon)
                     .font(.headline)
-                    .foregroundStyle(InstrumentStyle.gold)
+                    .foregroundStyle(Color.accentColor)
                 Text(speedReading(fix?.speed, decimals: mode == .car ? 1 : 0))
                     .font(.system(size: 100, weight: .semibold, design: .rounded))
                     .monospacedDigit()
@@ -159,7 +159,7 @@ private struct SpeedScale: View {
                 mark.move(to: point(tickFraction, at: radius - (major ? 14 : 6)))
                 mark.addLine(to: point(tickFraction, at: radius))
                 let active = fraction > 0 && tickFraction <= fraction
-                context.stroke(mark, with: .color(InstrumentStyle.gold.opacity(active ? 1 : 0.35)),
+                context.stroke(mark, with: .color(Color.accentColor.opacity(active ? 1 : 0.22)),
                                lineWidth: major ? 2.5 : 1)
             }
             // The dial begins at the lower left and increases clockwise.

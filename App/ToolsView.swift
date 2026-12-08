@@ -49,7 +49,7 @@ struct ToolsView: View {
                     }
                 }
                 .scrollContentBackground(.hidden)
-                .background(.black)
+                .background(InstrumentStyle.page)
             }
             .navigationTitle("工具")
         }
