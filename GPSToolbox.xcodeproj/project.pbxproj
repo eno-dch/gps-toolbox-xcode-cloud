@@ -1,0 +1,815 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000027 /* ToolboxCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 000000000000000000000026;
+		};
+		00000000000000000000002A /* ToolboxCore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 000000000000000000000029;
+		};
+		00000000000000000000002C /* TripLiveActivity.appex in Embed App Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000020;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		00000000000000000000002E /* DashboardView.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000007;
+		};
+		00000000000000000000002F /* GPSToolboxApp.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000008;
+		};
+		000000000000000000000030 /* InstrumentModel.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000009;
+		};
+		000000000000000000000031 /* InstrumentStyle.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000A;
+		};
+		000000000000000000000032 /* RadarView.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000C;
+		};
+		000000000000000000000033 /* SpeedometerView.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000D;
+		};
+		000000000000000000000034 /* ToolsView.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000E;
+		};
+		000000000000000000000035 /* TripLiveActivity.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000F;
+		};
+		000000000000000000000036 /* TripViews.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000010;
+		};
+		000000000000000000000037 /* TripActivityAttributes.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000014;
+		};
+		000000000000000000000039 /* Assets.xcassets in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000006;
+		};
+		00000000000000000000003A /* PrivacyInfo.xcprivacy in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000000B;
+		};
+		000000000000000000000041 /* TripActivityWidget.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000012;
+		};
+		000000000000000000000042 /* TripActivityAttributes.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000014;
+		};
+		000000000000000000000049 /* ToolboxCoreTests.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000016;
+		};
+		00000000000000000000004E /* ToolboxUITests.swift in build phase */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000018;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000000003C /* TripLiveActivity */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000003;
+			remoteInfo = TripLiveActivity;
+		};
+		000000000000000000000051 /* GPSToolbox */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000002;
+			remoteInfo = GPSToolbox;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		00000000000000000000002D /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000002C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000006 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 /* DashboardView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardView.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* GPSToolboxApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = GPSToolboxApp.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* InstrumentModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = InstrumentModel.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A /* InstrumentStyle.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = InstrumentStyle.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000B /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C /* RadarView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RadarView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000D /* SpeedometerView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SpeedometerView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000E /* ToolsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ToolsView.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000F /* TripLiveActivity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TripLiveActivity.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000010 /* TripViews.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TripViews.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000012 /* TripActivityWidget.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TripActivityWidget.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000014 /* TripActivityAttributes.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TripActivityAttributes.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000016 /* ToolboxCoreTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ToolboxCoreTests.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000018 /* ToolboxUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ToolboxUITests.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001A /* App-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "App-Info.plist";
+			sourceTree = "<group>";
+		};
+		00000000000000000000001B /* Base.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Base.xcconfig;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001C /* LiveActivity-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "LiveActivity-Info.plist";
+			sourceTree = "<group>";
+		};
+		00000000000000000000001E /* Package.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Package.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001F /* GPSToolbox */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = GPSToolbox.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000020 /* TripLiveActivity */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = TripLiveActivity.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000021 /* ToolboxCoreTests */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ToolboxCoreTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000022 /* ToolboxUITests */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = ToolboxUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000028 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000027,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000002B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000002A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000044 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000050 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000011 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006,
+				000000000000000000000007,
+				000000000000000000000008,
+				000000000000000000000009,
+				00000000000000000000000A,
+				00000000000000000000000B,
+				00000000000000000000000C,
+				00000000000000000000000D,
+				00000000000000000000000E,
+				00000000000000000000000F,
+				000000000000000000000010,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		000000000000000000000013 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000012,
+			);
+			name = LiveActivity;
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		000000000000000000000015 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000014,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		000000000000000000000017 /* ToolboxCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000016,
+			);
+			name = ToolboxCoreTests;
+			path = Tests/ToolboxCoreTests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000019 /* ToolboxUITests */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000018,
+			);
+			name = ToolboxUITests;
+			path = Tests/ToolboxUITests;
+			sourceTree = "<group>";
+		};
+		00000000000000000000001D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001A,
+				00000000000000000000001B,
+				00000000000000000000001C,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		000000000000000000000023 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000001F,
+				000000000000000000000020,
+				000000000000000000000021,
+				000000000000000000000022,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000024 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000011,
+				000000000000000000000013,
+				000000000000000000000015,
+				000000000000000000000017,
+				000000000000000000000019,
+				00000000000000000000001D,
+				00000000000000000000001E,
+				000000000000000000000023,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* GPSToolbox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000040;
+			buildPhases = (
+				000000000000000000000038,
+				000000000000000000000028,
+				00000000000000000000003B,
+				00000000000000000000002D,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00000000000000000000003D,
+			);
+			name = GPSToolbox;
+			productName = GPSToolbox;
+			productReference = 00000000000000000000001F;
+			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				000000000000000000000026,
+			);
+		};
+		000000000000000000000003 /* TripLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000048;
+			buildPhases = (
+				000000000000000000000043,
+				000000000000000000000044,
+				000000000000000000000045,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TripLiveActivity;
+			productName = TripLiveActivity;
+			productReference = 000000000000000000000020;
+			productType = "com.apple.product-type.app-extension";
+			packageProductDependencies = (
+			);
+		};
+		000000000000000000000004 /* ToolboxCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000004D;
+			buildPhases = (
+				00000000000000000000004A,
+				00000000000000000000002B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ToolboxCoreTests;
+			productName = ToolboxCoreTests;
+			productReference = 000000000000000000000021;
+			productType = "com.apple.product-type.bundle.unit-test";
+			packageProductDependencies = (
+				000000000000000000000029,
+			);
+		};
+		000000000000000000000005 /* ToolboxUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000055;
+			buildPhases = (
+				00000000000000000000004F,
+				000000000000000000000050,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000052,
+			);
+			name = ToolboxUITests;
+			productName = ToolboxUITests;
+			productReference = 000000000000000000000022;
+			productType = "com.apple.product-type.bundle.ui-testing";
+			packageProductDependencies = (
+			);
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					000000000000000000000005 = {
+						TestTargetID = 000000000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000058;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+				en,
+			);
+			mainGroup = 000000000000000000000024;
+			packageReferences = (
+				000000000000000000000025,
+			);
+			productRefGroup = 000000000000000000000023;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002,
+				000000000000000000000003,
+				000000000000000000000004,
+				000000000000000000000005,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000003B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000039,
+				00000000000000000000003A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000045 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000038 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000002E,
+				00000000000000000000002F,
+				000000000000000000000030,
+				000000000000000000000031,
+				000000000000000000000032,
+				000000000000000000000033,
+				000000000000000000000034,
+				000000000000000000000035,
+				000000000000000000000036,
+				000000000000000000000037,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000041,
+				000000000000000000000042,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000004A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000049,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000004F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000004E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		00000000000000000000003D /* TripLiveActivity */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000003;
+			targetProxy = 00000000000000000000003C;
+		};
+		000000000000000000000052 /* GPSToolbox */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000002;
+			targetProxy = 000000000000000000000051;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00000000000000000000003E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(TOOLBOX_APP_PROFILE)";
+			};
+			name = Debug;
+		};
+		00000000000000000000003F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID)";
+				PROVISIONING_PROFILE_SPECIFIER = "$(TOOLBOX_APP_PROFILE)";
+			};
+			name = Release;
+		};
+		000000000000000000000046 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = "Config/LiveActivity-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).LiveActivity";
+				PROVISIONING_PROFILE_SPECIFIER = "$(TOOLBOX_WIDGET_PROFILE)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = "Config/LiveActivity-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).LiveActivity";
+				PROVISIONING_PROFILE_SPECIFIER = "$(TOOLBOX_WIDGET_PROFILE)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		00000000000000000000004B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SKIP_INSTALL = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).CoreTests";
+			};
+			name = Debug;
+		};
+		00000000000000000000004C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SKIP_INSTALL = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).CoreTests";
+			};
+			name = Release;
+		};
+		000000000000000000000053 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SKIP_INSTALL = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = GPSToolbox;
+			};
+			name = Debug;
+		};
+		000000000000000000000054 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SKIP_INSTALL = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TOOLBOX_BUNDLE_ID).UITests";
+				TEST_TARGET_NAME = GPSToolbox;
+			};
+			name = Release;
+		};
+		000000000000000000000056 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+			baseConfigurationReference = 00000000000000000000001B;
+		};
+		000000000000000000000057 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+			baseConfigurationReference = 00000000000000000000001B;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000040 /* GPSToolbox */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000003E,
+				00000000000000000000003F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000048 /* TripLiveActivity */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000046,
+				000000000000000000000047,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000004D /* ToolboxCoreTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000004B,
+				00000000000000000000004C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000055 /* ToolboxUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000053,
+				000000000000000000000054,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000058 /* Project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000056,
+				000000000000000000000057,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		000000000000000000000025 /* ToolboxCore */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		000000000000000000000026 /* ToolboxCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000025;
+			productName = ToolboxCore;
+		};
+		000000000000000000000029 /* ToolboxCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000025;
+			productName = ToolboxCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

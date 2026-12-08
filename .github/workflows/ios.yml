@@ -1,0 +1,111 @@
+name: iOS 27
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      signed_ipa:
+        description: Export a signed Ad Hoc IPA for registered devices
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Device build and simulator tests
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Compile the app and extension for iOS
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci
+          xcodebuild -version
+          xcodebuild -showdestinations -project GPSToolbox.xcodeproj -scheme GPSToolbox
+          xcodebuild build -project GPSToolbox.xcodeproj -scheme GPSToolbox \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ci/DeviceDerivedData \
+            -resultBundlePath build/ci/DeviceBuild.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/ci/DeviceBuild.log
+
+      - name: Run iPhone and iPad simulator tests
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/ci
+          xcrun simctl list devices available --json > build/ci/simulators.json
+          status=0
+          for family in iPhone iPad; do
+            simulator=$(python3 - "$family" <<'PY'
+          import json
+          import re
+          import sys
+
+          family = sys.argv[1]
+          with open("build/ci/simulators.json") as file:
+              devices = json.load(file)["devices"]
+          runtimes = [key for key in devices if re.search(r"\.iOS-27(?:-|$)", key)]
+          for runtime in sorted(runtimes, key=lambda key: tuple(map(int, re.findall(r"\d+", key))), reverse=True):
+              for device in devices[runtime]:
+                  if device["isAvailable"] and device["name"].startswith(family):
+                      print(device["udid"])
+                      sys.exit(0)
+          sys.exit(f"No available iOS 27 {family} simulator.")
+          PY
+            )
+            xcodebuild test -project GPSToolbox.xcodeproj -scheme GPSToolbox \
+              -destination "platform=iOS Simulator,id=$simulator" \
+              -derivedDataPath build/ci/SimulatorDerivedData \
+              -resultBundlePath "build/ci/${family}Tests.xcresult" \
+              -parallel-testing-enabled NO 2>&1 | tee "build/ci/${family}Tests.log" || status=1
+            xcrun simctl shutdown "$simulator" || true
+          done
+          exit "$status"
+
+      - name: Upload Xcode results and logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: xcode-27-results
+          path: |
+            build/ci/*.log
+            build/ci/*.xcresult
+          if-no-files-found: warn
+          retention-days: 14
+
+  ipa:
+    name: Export Signed IPA
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.signed_ipa }}
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Archive and sign for registered devices
+        env:
+          IOS_DISTRIBUTION_P12: ${{ secrets.IOS_DISTRIBUTION_P12 }}
+          IOS_DISTRIBUTION_P12_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
+          IOS_APP_PROFILE: ${{ secrets.IOS_APP_PROFILE }}
+          IOS_WIDGET_PROFILE: ${{ secrets.IOS_WIDGET_PROFILE }}
+          IOS_TEAM_ID: ${{ vars.IOS_TEAM_ID }}
+          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+        run: ./Scripts/ci-sign-ipa.sh
+
+      - name: Upload signed IPA
+        uses: actions/upload-artifact@v6
+        with:
+          name: GPSToolbox-AdHoc
+          path: build/ci/IPA/*.ipa
+          if-no-files-found: error
+          retention-days: 14
