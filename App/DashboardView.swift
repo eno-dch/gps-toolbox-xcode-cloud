@@ -67,7 +67,7 @@ struct DashboardView: View {
             }
             VStack(spacing: 0) {
                 Text(speed)
-                    .font(.system(size: large ? 132 : 88, weight: .semibold, design: .rounded))
+                    .font(.system(size: large ? 142 : 94, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(hasSpeed ? Color.accentColor : .secondary)
                     .lineLimit(1)
@@ -77,15 +77,23 @@ struct DashboardView: View {
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, minHeight: large ? 268 : 0)
+            .frame(maxWidth: .infinity, minHeight: large ? 250 : 0)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("实时速度")
             .accessibilityValue(hasSpeed ? "\(speed) 公里每小时" : "暂无车速")
             .accessibilityIdentifier("dashboard-live-speed")
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 9)
-        .background(.background, in: RoundedRectangle(cornerRadius: 22))
+        .padding(.vertical, 12)
+        .background {
+            RoundedRectangle(cornerRadius: 24)
+                .fill(InstrumentStyle.panel)
+                .overlay(alignment: .top) {
+                    RoundedRectangle(cornerRadius: 24)
+                        .fill(.linearGradient(colors: [Color.accentColor.opacity(0.075), .clear],
+                                              startPoint: .topLeading, endPoint: .bottomTrailing))
+                }
+        }
     }
 
     private func locationStatus(fix: Fix?, at date: Date) -> some View {
@@ -93,6 +101,9 @@ struct DashboardView: View {
               systemImage: fix == nil ? "location.circle" : "location.fill")
             .font(.caption.weight(.medium))
             .foregroundStyle(fix == nil ? Color.secondary : Color.accentColor)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background((fix == nil ? Color.secondary : Color.accentColor).opacity(0.1), in: Capsule())
     }
 
     @ViewBuilder
@@ -126,7 +137,7 @@ struct DashboardView: View {
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 8)
-        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+        .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func featuredReading(_ title: String, _ value: String, _ unit: String) -> some View {
@@ -147,7 +158,6 @@ struct DashboardView: View {
         VStack(spacing: 8) {
             locationDetails(fix: fix)
             sensorDetails
-            satelliteDetails
         }
     }
 
@@ -155,7 +165,7 @@ struct DashboardView: View {
         let usesTrueNorth = !useMagneticNorth && model.trueHeading != nil
         let heading = usesTrueNorth ? model.trueHeading : model.magneticHeading
         let waypoint = usesTrueNorth ? model.lastWaypoint.flatMap { fix?.coordinate.navigation(to: $0).bearing } : nil
-        return group("定位与方向", icon: "location") {
+        return group("定位与方向", icon: "location", identifier: "dashboard-location") {
             VStack(spacing: 6) {
                 LazyVGrid(columns: gridColumns(), alignment: .leading, spacing: 6) {
                     field("纬度", coordinateReading(fix?.coordinate.latitude, latitude: true))
@@ -183,7 +193,7 @@ struct DashboardView: View {
     }
 
     private var sensorDetails: some View {
-        group("设备传感器", icon: "gyroscope") {
+        group("设备传感器", icon: "gyroscope", identifier: "dashboard-sensors") {
             LazyVGrid(columns: gridColumns(), alignment: .leading, spacing: 5) {
                 field("俯仰 / 横滚", model.pitch.flatMap { pitch in
                     model.roll.map { "\(reading(pitch, suffix: "°")) / \(reading($0, suffix: "°"))" }
@@ -192,19 +202,6 @@ struct DashboardView: View {
                 field("加速度", reading(model.acceleration, decimals: 2, suffix: " g"))
                 field("电量", reading(model.battery, suffix: "%"))
             }
-            Text("电池温度、电压和环境亮度未开放。")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private var satelliteDetails: some View {
-        group("卫星诊断", icon: "antenna.radiowaves.left.and.right") {
-            Text("iOS 未提供实测卫星分布、数量、频段、仰角、方位及信号强度（C/N₀）。")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("dashboard-satellite-note")
         }
     }
 
@@ -225,17 +222,22 @@ struct DashboardView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func group<Content: View>(_ title: String, icon: String,
+    private func group<Content: View>(_ title: String, icon: String, identifier: String,
                                       @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            Label(title, systemImage: icon)
-                .font(.caption.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: icon).foregroundStyle(Color.accentColor)
+            }
+            .font(.subheadline.weight(.semibold))
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(identifier)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12)
-        .padding(.vertical, 7)
-        .background(.background, in: RoundedRectangle(cornerRadius: 16))
+        .padding(.vertical, 9)
+        .background(InstrumentStyle.panel, in: RoundedRectangle(cornerRadius: 18))
     }
 }

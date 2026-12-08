@@ -43,10 +43,6 @@ struct ToolsView: View {
                     } footer: {
                         Text("使用真北时，仪表上的绿色圆点标示已保存航点的方向。")
                     }
-                    Section("设备数据") {
-                        LabeledContent("电池温度／电压", value: "不可用")
-                        LabeledContent("环境亮度（lux）", value: "不可用")
-                    }
                 }
                 .scrollContentBackground(.hidden)
                 .background(InstrumentStyle.page)

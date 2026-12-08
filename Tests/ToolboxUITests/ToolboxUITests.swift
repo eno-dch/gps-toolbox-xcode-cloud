@@ -11,11 +11,12 @@ final class ToolboxUITests: XCTestCase {
         let speed = app.descendants(matching: .any)["dashboard-live-speed"].firstMatch
         XCTAssertTrue(speed.waitForExistence(timeout: 6))
         XCTAssertTrue(speed.isHittable)
-        let notice = app.staticTexts["dashboard-satellite-note"]
-        XCTAssertTrue(notice.waitForExistence(timeout: 6))
+        let sensors = app.descendants(matching: .any)["dashboard-sensors"].firstMatch
+        XCTAssertTrue(sensors.waitForExistence(timeout: 6))
         if app.windows.firstMatch.frame.height >= 800 {
-            XCTAssertTrue(notice.isHittable, "A standard-height dashboard should show sensor details without scrolling.")
+            XCTAssertTrue(sensors.isHittable, "A standard-height dashboard should show sensor details without scrolling.")
         }
+        XCTAssertFalse(app.staticTexts["卫星诊断"].exists)
 
         let trips = app.buttons["行程"].firstMatch
         XCTAssertTrue(trips.waitForExistence(timeout: 6))
