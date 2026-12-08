@@ -36,6 +36,20 @@ jobs:
             -resultBundlePath build/ci/DeviceBuild.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/ci/DeviceBuild.log
 
+      - name: Package the unsigned device build
+        run: |
+          ditto -c -k --keepParent \
+            build/ci/DeviceDerivedData/Build/Products/Release-iphoneos/GPSToolbox.app \
+            build/ci/GPSToolbox-unsigned.zip
+
+      - name: Upload the unsigned device build
+        uses: actions/upload-artifact@v6
+        with:
+          name: GPSToolbox-unsigned
+          path: build/ci/GPSToolbox-unsigned.zip
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Run iPhone and iPad simulator tests
         if: ${{ !cancelled() }}
         run: |
